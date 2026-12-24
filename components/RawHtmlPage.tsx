@@ -31,7 +31,10 @@ export default function RawHtmlPage({ html }: { html: string }) {
 
     if (hostRef.current.querySelector("#map")) {
       const startMap = () => {
-        if (typeof window.initMap === "function") window.initMap();
+        const initialize = () => {
+          if (typeof window.initMap === "function") window.initMap();
+        };
+        initialize();
       };
 
       if (window.google?.maps) {
@@ -50,8 +53,7 @@ export default function RawHtmlPage({ html }: { html: string }) {
       const googleScript = document.createElement("script");
       googleScript.dataset.dallasGoogleMaps = "true";
       googleScript.src =
-        "https://maps.googleapis.com/maps/api/js?key=AIzaSyDyUx1fxVWnjA2yBETIkhieNM5k84r8Udg";
-      googleScript.onload = startMap;
+        "https://maps.googleapis.com/maps/api/js?key=AIzaSyDyUx1fxVWnjA2yBETIkhieNM5k84r8Udg&callback=initMap";
       document.head.appendChild(googleScript);
     }
   }, [html]);

@@ -1,0 +1,25 @@
+export const routeFiles = [
+  "",
+  "about",
+  "blog",
+  "contact",
+  "legal",
+  "locations",
+  "locations/3233-irving-blvd-5015-sharp",
+  "locations/crown-rd-dallas",
+  "locations/east-shady-grove",
+  "locations/goodnight",
+  "locations/goodnight-lane-11229",
+  "locations/grissom-ln-dallas",
+  "locations/joefield-rd-dallas",
+  "locations/merrell-rd-dallas",
+  "locations/peters-road-irving",
+  "payment",
+  "tenant-request",
+  "units",
+  "units/3233-irving-blvd-suite-100",
+  "units/5015-sharp-st",
+  "waiting-list",
+] as const;
+
+export type RouteFile = (typeof routeFiles)[number];

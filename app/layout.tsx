@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
-import "../public/assets/css/dallaswarehouse.css";
+import "./globals.css";
+import "./styles/dallaswarehouse.css";
 
 export const metadata: Metadata = {
   title: "DallasWarehouse",
